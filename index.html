@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2 Steps Ahead Paintball</title>
+  <link rel="icon" type="image/webp" href="img/fighters/ghost.webp">
+  <meta name="description" content="Fast 3D paintball in your browser. Play a friend online or practise against bots.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="preload" href="vendor/fonts/BebasNeue-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div id="backdrop" aria-hidden="true"><i></i><i></i></div>
+
+  <main id="home" class="view">
+    <div class="hero">
+      <h1>2 Steps<br><b>Ahead</b></h1>
+      <div class="heroActions">
+        <button id="onlineBtn" class="btn big" type="button">Play online</button>
+        <button id="practiceBtn" class="btn big ghost" type="button">Practice</button>
+      </div>
+    </div>
+    <div class="fighter" id="fighter">
+      <img id="fighterImg" alt="" width="900" height="1200" draggable="false">
+      <div class="fighterPick">
+        <button id="fighterPrev" class="round" type="button" aria-label="Previous fighter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="fighterName" aria-live="polite"></span>
+        <button id="fighterNext" class="round" type="button" aria-label="Next fighter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="credits">3D models: "Ghost Standard Character", "Caine Traveler Trail Blazer", "Jungle Fog Character" by <a href="https://sketchfab.com/FoFLaFe" target="_blank" rel="noopener">FoFLaFe</a>, "Paintball Gun" by <a href="https://sketchfab.com/miraclejudy3" target="_blank" rel="noopener">miraclejudy3</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+  </main>
+
+  <main id="practice" class="view" hidden>
+    <h2>Practice</h2>
+    <div id="practiceSetup" class="setup"></div>
+    <button id="startPractice" class="btn big" type="button">Start</button>
+  </main>
+
+  <main id="online" class="view narrow" hidden>
+    <h2>Play online</h2>
+    <form id="nameForm" class="field"><label for="nameInput">Your name</label><input id="nameInput" maxlength="16" autocomplete="nickname" spellcheck="false" enterkeyhint="done"></form>
+    <div class="onlineRow">
+      <button id="createBtn" class="btn big" type="button">Create a room</button>
+      <form id="joinForm" class="join">
+        <label class="sr" for="codeInput">Room code</label>
+        <input id="codeInput" maxlength="4" placeholder="Code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn ghost big" type="submit">Join</button>
+      </form>
+    </div>
+    <p id="onlineNote" class="note" role="status"></p>
+  </main>
+
+  <main id="lobby" class="view" hidden>
+    <div class="lobbyTop">
+      <div><span class="small">Room code</span><strong id="roomCode"></strong></div>
+      <button id="copyBtn" class="btn ghost" type="button">Copy invite link</button>
+    </div>
+    <div class="teams"><section id="teamRed" class="team red" aria-label="Red team"></section><section id="teamBlue" class="team blue" aria-label="Blue team"></section></div>
+    <div id="lobbySetup" class="setup"></div>
+    <div class="lobbyGo"><button id="goBtn" class="btn big" type="button"></button><p id="lobbyNote" class="note" role="status"></p></div>
+  </main>
+
+  <main id="options" class="view narrow" hidden>
+    <h2>Settings</h2>
+    <div class="settings" id="settings">
+      <label class="setting"><span>Look speed</span><output data-value-for="sens"></output><input type="range" min="0.2" max="3" step="0.05" data-setting="sens"></label>
+      <label class="setting"><span>Field of view</span><output data-value-for="fov"></output><input type="range" min="55" max="80" step="1" data-setting="fov"></label>
+      <label class="setting"><span>Volume</span><output data-value-for="volume"></output><input type="range" min="0" max="1" step="0.05" data-setting="volume"></label>
+      <div class="setting"><span>Graphics</span><div class="seg" data-setting="quality"><button type="button" data-option="low">Low</button><button type="button" data-option="auto">Auto</button><button type="button" data-option="high">High</button></div></div>
+      <div class="setting"><span>Crouch</span><div class="seg" data-setting="crouch"><button type="button" data-option="hold">Hold</button><button type="button" data-option="toggle">Toggle</button></div></div>
+      <label class="setting"><span>Invert look</span><span class="switch"><input type="checkbox" data-setting="invert"><i></i></span></label>
+      <div class="setting"><span>Crosshair</span><div id="crosshairs" class="picks"></div><div id="colors" class="picks"></div></div>
+    </div>
+  </main>
+
+  <button id="backBtn" class="round corner" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="settingsBtn" class="round corner right" type="button" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  <div id="wipe" aria-hidden="true"></div>
+
+  <script src="vendor/socket.io.min.js" defer></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
